@@ -1,0 +1,313 @@
+import type { ServiceCategory, ServiceItem, ServiceRequestRecord } from '../types';
+import { DEFAULT_IMAGES } from '../config/siteConfig';
+
+export const HERO_IMAGE = {
+  url: DEFAULT_IMAGES.hero,
+  alt: DEFAULT_IMAGES.heroAlt,
+};
+
+export const DEFAULT_SERVICES: ServiceItem[] = [
+  {
+    id: 'ac-maintenance',
+    code: '01',
+    title: 'صيانة وتنظيف التكييفات',
+    category: 'ac',
+    categoryLabel: 'تكييف وتبريد',
+    summary:
+      'غسيل عميق للوحدة الداخلية والخارجية، فحص ضغط الفريون بالأجهزة الرقمية، ومعالجة تسريب المياه أو ضعف التبريد.',
+    highlights: [
+      'قياس رقمي لضغط الغاز وكفاءة الضاغط',
+      'حماية كاملة للجدران والأثاث أثناء الغسيل',
+      'فحص الكارت الإلكتروني وحساسات الحرارة',
+    ],
+    startingPrice: 250,
+    durationMinutes: 60,
+    warrantyDays: 90,
+    isActive: true,
+    sortOrder: 1,
+    imageUrl: DEFAULT_IMAGES.services['ac-maintenance'],
+    imageAlt: 'فني تبريد وتكييف يضبط ضغط الفريون في وحدة تكييف سبليت حديثة',
+  },
+  {
+    id: 'modern-plumbing',
+    code: '02',
+    title: 'أعمال السباكة وكشف التسريب',
+    category: 'plumbing',
+    categoryLabel: 'سباكة',
+    summary:
+      'إصلاح واستبدال الخلاطات، صيانة السخانات وصناديق الطرد المدفونة، وتركيب فلاتر المياه مع اختبار ضغط الخطوط.',
+    highlights: [
+      'تركيب وضبط الخلاطات الإيطالي والألماني',
+      'معالجة تسريبات الصرف دون تكسير عشوائي',
+      'تسليك احترافي لمصارف المطبخ والحمام',
+    ],
+    startingPrice: 200,
+    durationMinutes: 45,
+    warrantyDays: 60,
+    isActive: true,
+    sortOrder: 2,
+    imageUrl: DEFAULT_IMAGES.services['modern-plumbing'],
+    imageAlt: 'فني سباكة يثبت خلاط حوض حمام عصري من الاستانلس بدقة',
+  },
+  {
+    id: 'electrical-systems',
+    code: '03',
+    title: 'صيانة الكهرباء ولوحات التوزيع',
+    category: 'electrical',
+    categoryLabel: 'كهرباء',
+    summary:
+      'فحص الأحمال وقواطع الأمان، إصلاح الأعطال المفاجئة، تركيب الإضاءة الحديثة ومفاتيح التكييف والبرايز المؤرضة.',
+    highlights: [
+      'اختبار قواطع الأمان والأحمال الزائدة',
+      'تأمين التوصيلات والكابلات بمواد معزولة',
+      'تركيب وحدات الإضاءة والسبوتات والنجف',
+    ],
+    startingPrice: 200,
+    durationMinutes: 60,
+    warrantyDays: 90,
+    isActive: true,
+    sortOrder: 3,
+    imageUrl: DEFAULT_IMAGES.services['electrical-systems'],
+    imageAlt: 'لوحة توزيع كهرباء منزلية منظمة وبجوارها جهاز أفوميتر ومفكات معزولة',
+  },
+  {
+    id: 'home-appliances',
+    code: '04',
+    title: 'إصلاح الأجهزة المنزلية',
+    category: 'appliances',
+    categoryLabel: 'أجهزة منزلية',
+    summary:
+      'صيانة الغسالات الأوتوماتيك وغسالات الأطباق والثلاجات والبوتاجازات داخل المنزل مع توفير قطع غيار مطابقة للمواصفات.',
+    highlights: [
+      'كشف دقيق للأعطال قبل تغيير أي قطعة',
+      'صيانة فورية داخل المنزل في أغلب الحالات',
+      'فاتورة مفصلة بتكلفة القطع والمصنعية',
+    ],
+    startingPrice: 300,
+    durationMinutes: 75,
+    warrantyDays: 90,
+    isActive: true,
+    sortOrder: 4,
+    imageUrl: DEFAULT_IMAGES.services['home-appliances'],
+    imageAlt: 'فني صيانة يفحص غسالة أطباق مدمجة داخل مطبخ حديث ومرتب',
+  },
+  {
+    id: 'carpentry-doors',
+    code: '05',
+    title: 'النجارة وضبط الأبواب والأثاث',
+    category: 'carpentry',
+    categoryLabel: 'نجارة وأبواب',
+    summary:
+      'تغيير الكوالين والمفصلات الهيدروليك، ضبط ضلف المطابخ والدواليب، وفك وتركيب غرف النوم والأثاث المكتبي بعناية.',
+    highlights: [
+      'تبديل المفصلات السوفت كلوز والكوالين',
+      'ترميم وإعادة ضبط الأبواب الخشبية',
+      'فك وتركيب غرف النوم والمكاتب المنزلية',
+    ],
+    startingPrice: 220,
+    durationMinutes: 60,
+    warrantyDays: 45,
+    isActive: true,
+    sortOrder: 5,
+  },
+  {
+    id: 'painting-finishing',
+    code: '06',
+    title: 'النقاشة والترميمات السريعة',
+    category: 'painting',
+    categoryLabel: 'نقاشة وتشطيب',
+    summary:
+      'معالجة آثار الرطوبة والشروخ الشعرية، إعادة دهان الغرف أو الحوائط المحددة، وتجديد التشطيبات قبل التسليم أو السكن.',
+    highlights: [
+      'معالجة الرطوبة بالمعجون العازل قبل الدهان',
+      'مطابقة درجات الألوان بالكمبيوتر',
+      'تغطية الأرضيات والأثاث وتسليم المكان نظيفًا',
+    ],
+    startingPrice: 400,
+    durationMinutes: 180,
+    warrantyDays: 60,
+    isActive: true,
+    sortOrder: 6,
+  },
+];
+
+export const KEY_METRICS = [
+  { value: '60 دقيقة', label: 'متوسط زمن الرد وتأكيد الموعد' },
+  { value: '90 يومًا', label: 'ضمان مكتوب على أعمال الصيانة' },
+  { value: '10 مناطق', label: 'تغطية يومية في شرق وجنوب القاهرة' },
+  { value: '6 تخصصات', label: 'فنيون متخصصون بأسعار كشف معلنة' },
+];
+
+export const CLIENT_TESTIMONIALS = [
+  {
+    name: 'كريم عبد الرحمن',
+    role: 'صاحب شقة سكنية · التجمع الخامس',
+    quote:
+      'حجزت تنظيف تكييفين عبر الموقع الساعة 10 صباحًا، وصلني التأكيد باسم الفني خلال 25 دقيقة، وأُنهي العمل في نفس الموعد بنفس السعر المعلن دون أي مصاريف إضافية.',
+    outcome: 'صيانة تكييفين خلال 90 دقيقة',
+  },
+  {
+    name: 'نهى الشرقاوي',
+    role: 'مديرة مكتب استشارات · القطامية',
+    quote:
+      'أكثر ما ساعدنا هو صفحة تتبع الطلب والرد المباشر من الإدارة؛ أرسلنا استفسارًا عن تجديد لوحة كهرباء المكتب، واستلمنا تقدير التكلفة والرد التفصيلي قبل تأكيد الزيارة.',
+    outcome: 'تقدير تكلفة وتنفيذ خلال 24 ساعة',
+  },
+];
+
+export const TECHNICIANS_LIST = [
+  'م. طارق السيد',
+  'أ. محمود حسن',
+  'أ. إسلام نبيل',
+  'م. عمر عادل',
+  'أ. حسن مصطفى',
+  'أ. رامي فؤاد',
+];
+
+export interface DemoRequestSeed {
+  id: string;
+  data: Omit<ServiceRequestRecord, 'id' | 'customerId' | 'createdAtMs' | 'updatedAtMs'>;
+}
+
+export const DEMO_REQUEST_SEEDS: DemoRequestSeed[] = [
+  {
+    id: 'demo_req_1001',
+    data: {
+      trackingCode: 'ITQ-1001',
+      requestType: 'booking',
+      customerName: 'أحمد حسام الدين',
+      customerEmail: 'ahmed.hossam@example.com',
+      customerPhone: '01012457890',
+      serviceId: 'ac-maintenance',
+      serviceTitle: 'صيانة وتنظيف التكييفات',
+      category: 'ac' as ServiceCategory,
+      district: 'القطامية',
+      address: 'منطقة النرجس، شارع 4، عمارة 18، الدور الثالث',
+      preferredDate: '2026-12-18',
+      preferredSlot: 'morning',
+      notes: 'تنظيف جهاز تكييف 2.25 حصان وفحص سبب تنقيط المياه من الوحدة الداخلية.',
+      estimatedPrice: 250,
+      status: 'pending',
+      adminReply: '',
+      assignedTechnician: '',
+      repliedBy: '',
+    },
+  },
+  {
+    id: 'demo_req_1002',
+    data: {
+      trackingCode: 'ITQ-1002',
+      requestType: 'booking',
+      customerName: 'سارة محمد علي',
+      customerEmail: 'sara.ali@example.com',
+      customerPhone: '01129874512',
+      serviceId: 'modern-plumbing',
+      serviceTitle: 'أعمال السباكة وكشف التسريب',
+      category: 'plumbing' as ServiceCategory,
+      district: 'التجمع الخامس',
+      address: 'الحي الثاني، فيلا 42',
+      preferredDate: '2026-12-17',
+      preferredSlot: 'afternoon',
+      notes: 'استبدال خلاط حوض المطبخ وفحص محبس الزاوية أسفل الحوض.',
+      estimatedPrice: 280,
+      status: 'confirmed',
+      adminReply:
+        'تم تأكيد الموعد غدًا في الفترة من 1 إلى 5 مساءً. سيتواصل معك الفني قبل الوصول بـ 30 دقيقة.',
+      assignedTechnician: 'أ. محمود حسن',
+      repliedBy: 'admin_seed',
+    },
+  },
+  {
+    id: 'demo_req_1003',
+    data: {
+      trackingCode: 'ITQ-1003',
+      requestType: 'inquiry',
+      customerName: 'يوسف إبراهيم',
+      customerEmail: 'youssef.ibrahim@example.com',
+      customerPhone: '01287654321',
+      serviceId: 'electrical-systems',
+      serviceTitle: 'صيانة الكهرباء ولوحات التوزيع',
+      category: 'electrical' as ServiceCategory,
+      district: 'المعادي ودجلة',
+      address: '',
+      preferredDate: '',
+      preferredSlot: 'none',
+      notes: 'هل تتوفر خدمة فحص شامل للوحة كهرباء شقة 160 متر وتغيير 3 قواطع تالفة؟ وكم التكلفة التقديرية؟',
+      estimatedPrice: 350,
+      status: 'pending',
+      adminReply: '',
+      assignedTechnician: '',
+      repliedBy: '',
+    },
+  },
+  {
+    id: 'demo_req_1004',
+    data: {
+      trackingCode: 'ITQ-1004',
+      requestType: 'booking',
+      customerName: 'منى عبد العزيز',
+      customerEmail: 'mona.aziz@example.com',
+      customerPhone: '01099887766',
+      serviceId: 'home-appliances',
+      serviceTitle: 'إصلاح الأجهزة المنزلية',
+      category: 'appliances' as ServiceCategory,
+      district: 'مدينة نصر',
+      address: 'شارع عباس العقاد، برج السلام، شقة 14',
+      preferredDate: '2026-12-16',
+      preferredSlot: 'evening',
+      notes: 'غسالة الأطباق تتوقف قبل مرحلة التجفيف وتظهر صوت طقطقة خفيف.',
+      estimatedPrice: 450,
+      status: 'in_progress',
+      adminReply: 'الفني متوجه الآن لإتمام الفحص واختبار طلمبة الصرف.',
+      assignedTechnician: 'م. طارق السيد',
+      repliedBy: 'admin_seed',
+    },
+  },
+  {
+    id: 'demo_req_1005',
+    data: {
+      trackingCode: 'ITQ-1005',
+      requestType: 'booking',
+      customerName: 'خالد الشناوي',
+      customerEmail: 'khaled.shenawy@example.com',
+      customerPhone: '01554321987',
+      serviceId: 'carpentry-doors',
+      serviceTitle: 'النجارة وضبط الأبواب والأثاث',
+      category: 'carpentry' as ServiceCategory,
+      district: 'القطامية',
+      address: 'كمبوند قطامية جاردنز، عمارة 7، شقة 5',
+      preferredDate: '2026-12-14',
+      preferredSlot: 'morning',
+      notes: 'تغيير 4 مفصلات هيدروليك لضلف المطبخ وضبط باب الغرفة الرئيسية.',
+      estimatedPrice: 320,
+      status: 'completed',
+      adminReply: 'تم إتمام الخدمة وتسليم الضمان لمدة 45 يومًا. يسعدنا تواصلك في أي وقت.',
+      assignedTechnician: 'أ. حسن مصطفى',
+      repliedBy: 'admin_seed',
+    },
+  },
+  {
+    id: 'demo_req_1006',
+    data: {
+      trackingCode: 'ITQ-1006',
+      requestType: 'inquiry',
+      customerName: 'دينا سمير',
+      customerEmail: 'dina.samir@example.com',
+      customerPhone: '01066554433',
+      serviceId: 'painting-finishing',
+      serviceTitle: 'النقاشة والترميمات السريعة',
+      category: 'painting' as ServiceCategory,
+      district: 'الرحاب',
+      address: '',
+      preferredDate: '',
+      preferredSlot: 'none',
+      notes: 'أرغب في الاستفسار عن مدة وتكلفة معالجة رطوبة في حائط واحد مساحته 4×3 متر وإعادة دهانه.',
+      estimatedPrice: 650,
+      status: 'confirmed',
+      adminReply:
+        'تستغرق المعالجة والدهان يومًا واحدًا فقط بتكلفة تقديرية 650 ج.م شاملة المصنعية والمعاينة. يمكنك تحديد اليوم المناسب لتأكيد الزيارة.',
+      assignedTechnician: 'أ. رامي فؤاد',
+      repliedBy: 'admin_seed',
+    },
+  },
+];

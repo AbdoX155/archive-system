@@ -1,0 +1,6 @@
+{
+  "name": "إتقان — بوابة حجز الخدمات المنزلية",
+  "description": "موقع تعريفي ونظام حجز واستفسار لخدمات الصيانة المنزلية المحلية مع لوحة تحكم للإدارة.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

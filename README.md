@@ -1,11 +1,32 @@
-<div align="center">
+# إتقان (Itqan) — بوابة حجز واستفسار الخدمات المنزلية المحلية
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+مشروع تخرج — **المعهد العالي للعلوم الإدارية بالقطامية**
 
-  <h1>Built with AI Studio</h2>
+موقع تعريفي ونظام إلكتروني لحجز واستفسار خدمات الصيانة المنزلية المحلية (`Service Booking & Inquiry Portal`) باللغة العربية (RTL)، مع صفحة تتبع للعميل ولوحة تحكم مركزية للإدارة مرتبطة بقاعدة بيانات **Firebase Firestore** وتسجيل دخول عبر **Google**.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## المحتويات الرئيسية
+- `src/components/HomeView.tsx` — الصفحة الرئيسية ودليل 6 خدمات مع التصفية والتقييمات.
+- `src/components/BookingView.tsx` — نموذج الحجز والاستفسار مع التحقق من البيانات وإصدار رمز تتبع (`ITQ-XXXX`).
+- `src/components/TrackView.tsx` — صفحة تتبع الطلبات للعميل (شريط مراحل، تعديل/إلغاء، ومحادثة متابعة).
+- `src/components/AdminDashboardView.tsx` — لوحة تحكم الإدارة (مؤشرات، إدارة الطلبات والردود، تعديل الأسعار، إحصائيات، وتصدير CSV).
+- `src/services/firestoreService.ts` — عمليات القراءة والكتابة والمزامنة اللحظية مع Firestore.
+- `firestore.rules` & `firebase-blueprint.json` — قواعد أمان قاعدة البيانات ومخطط الكيانات.
+- `scripts/generate-presentation.mjs` — سكربت إنشاء ملف العرض التقديمي (`Itqan_Presentation.pptx`).
 
-</div>
+---
+
+## طريقة التشغيل محليًا
+
+1. تأكد من تثبيت **Node.js** (إصدار 18 أو أحدث).
+2. افتح مجلد المشروع في الطرفية (Terminal) ونفّذ:
+   ```bash
+   npm install
+   npm run dev
+   ```
+3. افتح المتصفح على العنوان: `http://localhost:3000`
+4. لبناء نسخة الإنتاج:
+   ```bash
+   npm run build
+   ```

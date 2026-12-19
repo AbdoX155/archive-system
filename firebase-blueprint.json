@@ -1,0 +1,368 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private profile for an authenticated customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Customer display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified customer email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer"],
+          "description": "Fixed customer role preventing self-escalation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized administrator record for the operations dashboard.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Admin verified email."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Fixed admin role."
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who added this record."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["uid", "email", "role", "addedBy", "createdAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Publicly browsable local home-maintenance service managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Service slug ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Arabic service title."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["ac", "plumbing", "electrical", "appliances", "carpentry", "painting"],
+          "description": "Service discipline category."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240,
+          "description": "Short description of included work."
+        },
+        "startingPrice": {
+          "type": "number",
+          "description": "Starting inspection or service fee in EGP."
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Estimated visit duration in minutes."
+        },
+        "warrantyDays": {
+          "type": "number",
+          "description": "Service warranty duration in days."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the service is currently open for booking."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering index."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "summary",
+        "startingPrice",
+        "durationMinutes",
+        "warrantyDays",
+        "isActive",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Customer service booking or inquiry tracked and answered by administrators.",
+      "type": "object",
+      "properties": {
+        "trackingCode": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 12,
+          "pattern": "^ITQ-[0-9]{4,6}$",
+          "description": "Human-readable request reference code."
+        },
+        "requestType": {
+          "type": "string",
+          "enum": ["booking", "inquiry"],
+          "description": "Distinguishes scheduled visits from general inquiries."
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the customer who submitted the request."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Customer full name."
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Customer email address."
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]{8,20}$",
+          "description": "Customer Egyptian or local mobile number."
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Selected service identifier."
+        },
+        "serviceTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Snapshot title of the requested service."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["ac", "plumbing", "electrical", "appliances", "carpentry", "painting"],
+          "description": "Service category snapshot."
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Local district or neighborhood."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "description": "Street and building address for scheduled visits."
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+          "description": "Requested visit date in YYYY-MM-DD format."
+        },
+        "preferredSlot": {
+          "type": "string",
+          "enum": ["morning", "afternoon", "evening", "none"],
+          "description": "Preferred visit time window."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Problem details or inquiry message."
+        },
+        "estimatedPrice": {
+          "type": "number",
+          "description": "Estimated service cost in EGP."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "in_progress", "completed", "cancelled"],
+          "description": "Current workflow state."
+        },
+        "adminReply": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Latest official reply from management."
+        },
+        "assignedTechnician": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Assigned technician name."
+        },
+        "repliedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "UID of the last responding administrator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "trackingCode",
+        "requestType",
+        "customerId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "serviceId",
+        "serviceTitle",
+        "category",
+        "district",
+        "address",
+        "preferredDate",
+        "preferredSlot",
+        "notes",
+        "estimatedPrice",
+        "status",
+        "adminReply",
+        "assignedTechnician",
+        "repliedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RequestMessage": {
+      "title": "RequestMessage",
+      "description": "Follow-up message attached to a specific service request.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the message sender."
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of sender."
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["customer", "admin"],
+          "description": "Role of sender verified by security rules."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800,
+          "description": "Message text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["senderId", "senderName", "senderRole", "body", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private customer profile documents keyed by Firebase Auth UID."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Trusted administrator allowlist keyed by Firebase Auth UID."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Local service catalog; active services are publicly readable."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Customer bookings and inquiries isolated to owner and admins."
+    },
+    "/requests/{requestId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RequestMessage" },
+      "description": "Follow-up messages scoped to a parent service request."
+    }
+  }
+}
