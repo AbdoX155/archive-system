@@ -470,9 +470,16 @@ export function AdminDashboardView({
             <button
               type="button"
               onClick={onBackHome}
-              className="font-display text-2xl font-bold tracking-tight whitespace-nowrap truncate"
+              className="inline-flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight whitespace-nowrap truncate"
             >
-              {customization.brandName}
+              {customization.logoDataUrl && (
+                <img
+                  src={customization.logoDataUrl}
+                  alt={customization.brandName}
+                  className="h-8 w-8 rounded-md bg-white p-0.5 object-contain shrink-0"
+                />
+              )}
+              <span>{customization.brandName}</span>
             </button>
             <span className="text-xs text-slate-300 shrink-0">الإدارة</span>
           </div>

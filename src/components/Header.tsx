@@ -45,7 +45,7 @@ export function Header({ currentView, customization, onNavigate }: HeaderProps) 
             <img
               src={customization.logoDataUrl}
               alt={customization.brandName}
-              className="h-9 w-9 object-contain mix-blend-multiply shrink-0"
+              className="h-10 w-10 object-contain mix-blend-multiply shrink-0"
             />
           )}
           <span>{customization.brandName}</span>
