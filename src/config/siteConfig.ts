@@ -3,6 +3,7 @@ import serviceAcImage from '../assets/images/service_ac_cooling_1797465987158.jp
 import servicePlumbingImage from '../assets/images/service_plumbing_modern_1797465987892.jpg';
 import serviceElectricalImage from '../assets/images/service_electrical_panel_1797465988620.jpg';
 import serviceAppliancesImage from '../assets/images/service_appliances_care_1797465988192.jpg';
+import itqanBrandLogo from '../assets/images/itqan_brand_logo_1797682592517.jpg';
 
 /**
  * ============================================================================
@@ -38,6 +39,7 @@ export const THEME_PRESETS: ThemePreset[] = [
 ];
 
 export const DEFAULT_IMAGES = {
+  logo: itqanBrandLogo,
   hero: heroMainImage,
   heroAlt: 'فني صيانة معتمد يفحص جهاز تكييف منزلي باستخدام جهاز قياس رقمي داخل شقة حديثة',
   services: {
@@ -84,7 +86,7 @@ export interface SiteCustomization {
 export const DEFAULT_SITE_CUSTOMIZATION: SiteCustomization = {
   theme: 'navy',
   brandName: 'إتقان',
-  logoDataUrl: '',
+  logoDataUrl: itqanBrandLogo,
   heroLocation: 'القطامية · التجمع الخامس · القاهرة الجديدة',
   heroTitle: 'صيانة منزلية منظمة، بحجز واضح ومتابعة مباشرة',
   heroSubtitle:

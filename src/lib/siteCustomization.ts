@@ -92,7 +92,12 @@ function sanitizeCustomization(raw: unknown): SiteCustomization {
   return {
     theme,
     brandName: pickStr('brandName', 50) || DEFAULT_SITE_CUSTOMIZATION.brandName,
-    logoDataUrl: isSafeImageValue(obj.logoDataUrl) && obj.logoDataUrl !== 'HIDDEN' ? obj.logoDataUrl : '',
+    logoDataUrl:
+      obj.logoDataUrl === 'HIDDEN'
+        ? ''
+        : isSafeImageValue(obj.logoDataUrl) && obj.logoDataUrl
+          ? obj.logoDataUrl
+          : DEFAULT_IMAGES.logo,
     heroLocation: pickStr('heroLocation', 120),
     heroTitle: pickStr('heroTitle', 160),
     heroSubtitle: pickStr('heroSubtitle', 400),

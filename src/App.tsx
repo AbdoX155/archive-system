@@ -87,6 +87,17 @@ function AppShell() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!customization.logoDataUrl || typeof document === 'undefined') return;
+    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.href = customization.logoDataUrl;
+  }, [customization.logoDataUrl]);
+
   const displayServices = useMemo(
     () =>
       services.map((s) => ({

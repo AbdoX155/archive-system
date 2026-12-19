@@ -17,7 +17,7 @@ export function Footer({ customization, onNavigate }: FooterProps) {
                 <img
                   src={customization.logoDataUrl}
                   alt={customization.brandName}
-                  className="h-8 w-auto max-w-[120px] object-contain"
+                  className="h-9 w-9 object-contain mix-blend-multiply shrink-0"
                 />
               )}
               <p className="font-display text-2xl font-bold text-slate-900">
