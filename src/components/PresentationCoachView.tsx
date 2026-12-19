@@ -509,7 +509,7 @@ export function PresentationCoachView({ onBackHome, onNotify }: PresentationCoac
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <a
-              href="/Itqan_Presentation_Voice.mp3"
+              href={`${import.meta.env.BASE_URL}Itqan_Presentation_Voice.mp3`}
               download="Itqan_Presentation_Voice.mp3"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-brand rounded-lg hover:bg-brand-hover transition-colors whitespace-nowrap shrink-0"
             >
@@ -517,7 +517,7 @@ export function PresentationCoachView({ onBackHome, onNotify }: PresentationCoac
               <span>تنزيل الصوت كامل (MP3)</span>
             </a>
             <a
-              href="/Itqan_Presentation.pptx"
+              href={`${import.meta.env.BASE_URL}Itqan_Presentation.pptx`}
               download="Itqan_Presentation.pptx"
               className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
             >

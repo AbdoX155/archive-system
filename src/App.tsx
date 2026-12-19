@@ -26,12 +26,18 @@ import type { AppView, RequestType, ServiceItem, ToastMessage } from './types';
 
 applyCachedThemeEarly();
 
+const APP_BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
 function getInitialView(): AppView {
   if (typeof window === 'undefined') return 'home';
-  const path = window.location.pathname.replace(/\/+$/, '');
+  const rawPath = window.location.pathname.replace(/\/+$/, '');
+  const relativePath =
+    APP_BASE && rawPath.startsWith(APP_BASE)
+      ? rawPath.slice(APP_BASE.length) || '/'
+      : rawPath || '/';
   const hash = window.location.hash;
-  if (path === '/coach' || hash === '#coach') return 'coach';
-  if (path === '/customize' || hash === '#customize') return 'customize';
+  if (relativePath === '/coach' || hash === '#coach') return 'coach';
+  if (relativePath === '/customize' || hash === '#customize') return 'customize';
   return 'home';
 }
 
@@ -98,9 +104,19 @@ function AppShell() {
   const navigate = useCallback((nextView: AppView, sectionId?: string) => {
     setView(nextView);
     if (typeof window !== 'undefined') {
-      const targetPath = nextView === 'coach' ? '/coach' : nextView === 'customize' ? '/customize' : '/';
-      if (window.location.pathname !== targetPath) {
-        window.history.replaceState(null, '', targetPath);
+      const targetUrl = APP_BASE
+        ? nextView === 'coach'
+          ? `${APP_BASE}/#coach`
+          : nextView === 'customize'
+            ? `${APP_BASE}/#customize`
+            : `${APP_BASE}/`
+        : nextView === 'coach'
+          ? '/coach'
+          : nextView === 'customize'
+            ? '/customize'
+            : '/';
+      if (`${window.location.pathname}${window.location.hash}` !== targetUrl) {
+        window.history.replaceState(null, '', targetUrl);
       }
     }
     if (nextView === 'home' && sectionId) {

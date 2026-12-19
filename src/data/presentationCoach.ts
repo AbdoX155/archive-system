@@ -156,7 +156,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: 'الغلاف والافتتاحية',
     title: 'إتقان — بوابة حجز الخدمات المنزلية المحلية',
     targetSeconds: 30,
-    audioUrl: '/audio/itqan/slide-01.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-01.mp3`,
     slideSummary:
       'شريحة الغلاف الكحلي: اسم المعهد العالي للعلوم الإدارية بالقطامية، شعار «إتقان»، الصورة الرئيسية، و3 أرقام (6 تخصصات · 10 مناطق · ضمان 90 يومًا) وبيانات الطالب في الأسفل.',
     openingTip:
@@ -220,7 +220,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '01 · التعريف بالمشروع',
     title: 'نظرة عامة وفكرة المشروع',
     targetSeconds: 51,
-    audioUrl: '/audio/itqan/slide-02.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-02.mp3`,
     slideSummary:
       'فقرة تعريفية + 3 بطاقات مرقمة (01 واجهة سهلة للعميل · 02 لوحة تحكم مركزية للإدارة · 03 هيكل منظم وقابل للتطبيق) + شريط النطاق السفلي.',
     openingTip: 'شاور بإيدك على اليمين للعميل وعلى الشمال للإدارة وأنت بتوضح الربط بينهم.',
@@ -299,7 +299,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '02 · تحليل الوضع الراهن',
     title: 'المشكلة المحددة في السوق المحلي',
     targetSeconds: 47,
-    audioUrl: '/audio/itqan/slide-03.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-03.mp3`,
     slideSummary:
       '5 مشكلات رئيسية على اليمين (تشتت القنوات · غياب شفافية الأسعار · انعدام المتابعة · ضعف التوثيق · مخاطر الخصوصية) + بطاقة مقارنة قبل وبعد على اليسار.',
     openingTip: 'دي أهم شريحة في إقناع اللجنة. اتكلم فيها كأنك بتحكي معاناة كل بيت مصري مع الصنايعية.',
@@ -367,7 +367,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '03 · الرؤية والأهداف',
     title: 'الحل المقترح وأهداف المشروع',
     targetSeconds: 40,
-    audioUrl: '/audio/itqan/slide-04.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-04.mp3`,
     slideSummary:
       'شبكة 2×2 لأربعة أهداف: توحيد الحجوزات والاستفسارات · شفافية كاملة قبل التنفيذ · متابعة لحظية وتواصل موثق · دعم القرار الإداري.',
     openingTip: 'اشرح كل هدف في جملة واحدة قصيرة وقوية؛ متقراش الفقرة كاملة حرفيًا.',
@@ -423,7 +423,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '04 · السوق المحلي',
     title: 'الفئة المستهدفة ونطاق التغطية',
     targetSeconds: 43,
-    audioUrl: '/audio/itqan/slide-05.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-05.mp3`,
     slideSummary:
       '3 أعمدة للفئات المستهدفة (الأسر وسكان الكمبوندات · المكاتب والشركات الصغيرة B2B · مراكز الصيانة المحلية) + شريط التغطية لـ 10 مناطق.',
     openingTip: 'انطق أسماء المناطق القريبة من المعهد (القطامية والتجمع) بوضوح عشان يحسوا بالواقعية.',
@@ -479,7 +479,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '05 · دليل الخدمات',
     title: 'الخدمات المقدمة والقيمة المضافة',
     targetSeconds: 37,
-    audioUrl: '/audio/itqan/slide-06.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-06.mp3`,
     slideSummary:
       '6 تخصصات صيانة بأسعار الكشف والمدة والضمان (تكييف · سباكة · كهرباء · أجهزة · نجارة · نقاشة) + صورة الفني وكارت القيمة المضافة.',
     openingTip: 'متقراش كل سعر لوحده عشان متزهقش اللجنة! اذكر التخصصات وقول إن الأسعار بتبدأ من 200 إلى 400 جنيه.',
@@ -530,7 +530,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '06 · آلية التشغيل',
     title: 'رحلة المستخدم ولوحة تحكم الإدارة',
     targetSeconds: 46,
-    audioUrl: '/audio/itqan/slide-07.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-07.mp3`,
     slideSummary:
       'الصف العلوي: 4 خطوات لرحلة العميل (اختيار الخدمة · إرسال الطلب · رمز التتبع · المتابعة والرد). الصف السفلي: 4 قدرات غامقة للوحة تحكم الإدارة.',
     openingTip: 'اشرح الصف اللي فوق (العميل) من اليمين للشمال، وبعدين الصف اللي تحت (الإدارة) من اليمين للشمال.',
@@ -586,7 +586,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '07 · النموذج المالي',
     title: 'نموذج الإيرادات (Revenue Model)',
     targetSeconds: 38,
-    audioUrl: '/audio/itqan/slide-08.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-08.mp3`,
     slideSummary:
       '4 مصادر دخل متنوعة: رسوم الكشف والزيارات الفردية · باقات الصيانة الموسمية · عقود الصيانة الشهرية B2B · توريد قطع الغيار الأصلية.',
     openingTip: 'دكاترة الإدارة بيحبوا الشريحة دي جدًا! وضح فيها إن الدخل مش معتمد على مصدر واحد.',
@@ -642,7 +642,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '08 · التنفيذ التقني',
     title: 'البنية التقنية وأمان البيانات',
     targetSeconds: 39,
-    audioUrl: '/audio/itqan/slide-09.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-09.mp3`,
     slideSummary:
       'عمود اليمين: التقنيات المستخدمة (React 19 + TypeScript · Tailwind CSS RTL · Firebase Firestore & Auth · 4 مجموعات). عمود الشمال الغامق: ضوابط الأمان (PII · RBAC · التحقق من المدخلات · قفل الحالات).',
     openingTip: 'دي الشريحة اللي فيها مصطلحات إنجليزي كتير — خليك هادي جدًا وانطقها ببطء زي ما في جدول النطق تحت!',
@@ -708,7 +708,7 @@ export const ITQAN_COACH_SLIDES: CoachSlide[] = [
     kicker: '09 · النظرة المستقبلية والخاتمة',
     title: 'خطة التطوير المستقبلية والخاتمة',
     targetSeconds: 37,
-    audioUrl: '/audio/itqan/slide-10.mp3',
+    audioUrl: `${import.meta.env.BASE_URL}audio/itqan/slide-10.mp3`,
     slideSummary:
       '3 مراحل تطوير مستقبلية (الإشعارات التلقائية · التقييم والدفع الإلكتروني · تطبيق الفنيين والتوسع) + شكرًا لحسن استماعكم + اسم الطالب والكود.',
     openingTip: 'انطباع البداية والنهاية هو اللي بيفضل في ذهن اللجنة. اختم ببطء وابتسامة وثقة.',
